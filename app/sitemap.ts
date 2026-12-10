@@ -20,6 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+      alternates: { languages: { ko: SITE_URL, en: `${SITE_URL}/en.html` } },
+    },
+    {
+      url: `${SITE_URL}/en.html`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: { languages: { ko: SITE_URL, en: `${SITE_URL}/en.html` } },
     },
   ];
 }
