@@ -4,16 +4,16 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,
 const GL={
   /* drives a pinned stage. scene = {scene,camera,frame(p,t,dt),resize(w,h)} */
   run(stage,story,canvas,make){
-    let r;try{r=new THREE.WebGLRenderer({canvas,antialias:!MOBILE||devicePixelRatio<2,powerPreference:'high-performance'})}catch(e){stage.classList.add('no-gl');return null}
+    let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){stage.classList.add('no-gl');return null}
     if(!r.getContext()){stage.classList.add('no-gl');return null}
-    r.outputColorSpace=THREE.SRGBColorSpace;let dpr=Math.min(devicePixelRatio||1,MOBILE?1.5:1.75);r.setPixelRatio(dpr);
+    r.outputColorSpace=THREE.SRGBColorSpace;let dpr=Math.min(devicePixelRatio||1,MOBILE?2:1.75);r.setPixelRatio(dpr);
     const s=make(r);let w=0,h=0,p=0,target=0,t=0,last=0,on=true,raf=0,slow=0,nfr=0;const ptr={x:0,y:0,tx:0,ty:0};
     const size=()=>{w=stage.clientWidth;h=stage.clientHeight;r.setSize(w,h,false);s.resize(w,h)};
     const read=()=>{const b=story.getBoundingClientRect(),len=b.height-innerHeight;target=clamp(-b.top/Math.max(1,len))};
     const draw=()=>{s.frame(p,t,ptr);r.render(s.scene,s.camera)};
     const tick=now=>{raf=0;if(!on)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(!STILL)t+=dt;read();p=Math.abs(target-p)<.0004?target:p+(target-p)*(1-Math.exp(-dt*7));ptr.x+=(ptr.tx-ptr.x)*.06;ptr.y+=(ptr.ty-ptr.y)*.06;draw();
       /* drop resolution once if the device cannot keep up */
-      if(nfr++>20&&dt>.034){if(++slow>40&&dpr>.8){dpr=Math.max(.75,dpr*.75);r.setPixelRatio(dpr);size();slow=0;nfr=0}}else slow=Math.max(0,slow-1);
+      if(nfr++>20&&dt>.034){if(++slow>40&&dpr>(MOBILE?1.3:.8)){dpr=Math.max(MOBILE?Math.min(1.25,devicePixelRatio||1):.75,dpr*.75);r.setPixelRatio(dpr);size();slow=0;nfr=0}}else slow=Math.max(0,slow-1);
       queue()};
     const queue=()=>{if(!raf&&on)raf=requestAnimationFrame(tick)};
     size();read();p=target;s.frame(p,t,ptr);

@@ -51,7 +51,7 @@ function initIslands(gl,stage){
   const show=i=>{clearTimeout(tmr);if(i===cur)return;cur=i;S.hot=i;const p=P[ISL[i]];
     card.innerHTML=`<div class="pk-t"><strong>${esc(p.name)}</strong><span class="pk-s">${stateTag(p)}${demoTag(p)}</span>${T(roleOf(p),'p')}</div><button type="button" class="btn" id="peek-open" data-peek="${p.id}">${T(U.open)}<i class="ar" aria-hidden="true">›</i></button><button type="button" class="pk-x" id="peek-x" aria-label="${esc(tx(U.close))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button>`;
     $('#peek-open').setAttribute('aria-label',p.name+' '+tx(U.open));
-    card.classList.toggle('dock',innerWidth<=820||stage.clientWidth<stage.clientHeight*.85);card.hidden=false;t4.classList.add('dim');labs.forEach((l,n)=>l.classList.toggle('on',n===i));if(card.classList.contains('dock'))card.style.transform='';if(!raf)place()};
+    card.classList.toggle('dock',innerWidth<=820||stage.clientWidth<stage.clientHeight*.85||(MOBILE&&innerHeight<=500));card.hidden=false;t4.classList.add('dim');labs.forEach((l,n)=>l.classList.toggle('on',n===i));if(card.classList.contains('dock'))card.style.transform='';if(!raf)place()};
   function hide(){clearTimeout(tmr);if(cur<0)return;cur=-1;S.hot=-1;card.hidden=true;t4.classList.remove('dim');labs.forEach(l=>l.classList.remove('on'))}
   /* leaving is delayed so the pointer can travel to the card; passing over a neighbour needs a short stay */
   const later=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{if(!labs.includes(document.activeElement)||!document.activeElement.matches(':focus-visible'))hide()},450)};

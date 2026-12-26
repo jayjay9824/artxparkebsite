@@ -174,7 +174,7 @@ function initEngine(){
     x.fillStyle=sw[0];x.fillRect(0,0,w,h);
     if(mode==='img'&&user){const n=wide?4:1,cw=w/n,s=Math.max(cw/user.width,h/user.height);for(let i=0;i<n;i++){x.save();x.beginPath();x.rect(i*cw,0,cw,h);x.clip();x.drawImage(user,i*cw+(cw-user.width*s)/2,(h-user.height*s)/2,user.width*s,user.height*s);x.restore()}}
     else{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.6,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle=sw[1];x.textBaseline='middle';x.textAlign='center';
-      const txt=($('#ad-copy').value.trim()||tx(COPY.n.sample)),font=s=>`800 ${s}px "Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;
+      const txt=($('#ad-copy').value.trim()||tx(COPY.n.sample)),face=!MOBILE?'"Pretendard Variable",':/^[\x20-\x7e]*$/.test(txt)||pair(COPY.n.sample).includes(txt)?'"AXP Text",':'',font=s=>`800 ${s}px ${face}"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;
       const n=wide?3:1,cw=w/n;let words=id==='drama'?txt.split(/\s+/):[txt],fs=wide?96:id==='drama'?150:190;x.font=font(fs);const mw=Math.max(...words.map(t=>x.measureText(t).width));fs=Math.min(fs,fs*cw*.84/mw);x.font=font(fs);
       for(let i=0;i<n;i++)words.forEach((t,j)=>x.fillText(t,cw*(i+.5),h/2+(j-(words.length-1)/2)*fs*1.2))}
     return x.getImageData(0,0,w,h)}
