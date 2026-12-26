@@ -9,7 +9,7 @@ const GL={
     r.outputColorSpace=THREE.SRGBColorSpace;let dpr=Math.min(devicePixelRatio||1,MOBILE?2:1.75);r.setPixelRatio(dpr);
     const s=make(r);let w=0,h=0,p=0,target=0,t=0,last=0,on=true,raf=0,slow=0,nfr=0;const ptr={x:0,y:0,tx:0,ty:0};
     const size=()=>{w=stage.clientWidth;h=stage.clientHeight;r.setSize(w,h,false);s.resize(w,h)};
-    const read=()=>{const b=story.getBoundingClientRect(),len=b.height-innerHeight;target=clamp(-b.top/Math.max(1,len))};
+    const viewportMode=matchMedia("(max-width:820px), (max-height:500px) and (orientation:landscape) and (pointer:coarse)");const read=()=>{const b=story.getBoundingClientRect(),len=b.height-(viewportMode.matches?stage.clientHeight:innerHeight);target=clamp(-b.top/Math.max(1,len))};
     const draw=()=>{s.frame(p,t,ptr);r.render(s.scene,s.camera)};
     const tick=now=>{raf=0;if(!on)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(!STILL)t+=dt;read();p=Math.abs(target-p)<.0004?target:p+(target-p)*(1-Math.exp(-dt*7));ptr.x+=(ptr.tx-ptr.x)*.06;ptr.y+=(ptr.ty-ptr.y)*.06;draw();
       /* drop resolution once if the device cannot keep up */
