@@ -62,9 +62,9 @@ const LOGO=(cls='')=>`<img class="${cls}" src="site-b/img/artxpark-white.png" al
 
 const kindTag=p=>T(p.real?U.realTag:U.conceptTag);
 const stateTag=p=>`<b class="st st-${p.state}">${esc(DATA.states[p.state].name)}</b>`;
-const tags=p=>`<span class="tags">${stateTag(p)}${`<em>${kindTag(p)}</em>`}${p.future?`<em>${T(U.futureTag)}</em>`:''}</span>`;
-const art=(p,cls='')=>p.photo?`<img class="${cls}"${p.pos?' data-left':''} src="${p.photo}" alt="" loading="lazy" decoding="async">`:`<canvas class="${cls}" data-fandom width="1200" height="750" aria-hidden="true"></canvas>`;
-const drawFandom=r=>$$('canvas[data-fandom]',r).forEach(c=>V.draw(c,'fandom',2.4));
+const tags=p=>`<span class="tags">${stateTag(p)}${`<em>${kindTag(p)}</em>`}${p.future?`<em>${T(U.futureTag)}</em>`:''}${p.stage?`<em>${T(p.stage)}</em>`:''}</span>`;
+const art=(p,cls='')=>p.photo?`<img class="${cls}"${p.pos?' data-left':''} src="${p.photo}" alt="" loading="lazy" decoding="async">`:`<canvas class="${cls}" data-art="${p.draw}" width="1200" height="750" aria-hidden="true"></canvas>`;
+const drawArt=r=>$$('canvas[data-art]',r).forEach(c=>{if(innerWidth>820&&c.closest('.sh-art')){c.width=2080;c.height=600}IDART.draw(c)});
 
 /* ---------- sections shared by all concepts ---------- */
 const SEC={
@@ -128,7 +128,7 @@ function motionUI(){const b=$('#motion');b.setAttribute('aria-pressed',STILL);b.
 function openSheet(id,from){
   const p=P[id];if(!p)return;const s=$('#sheet');if(s.open)return;
   $('#sheet-b').innerHTML=caseHTML(p);
-  drawFandom(s);if(s.showModal)s.showModal();else s.setAttribute('open','');sheetOpened(from||document.activeElement);s.scrollTop=0;
+  drawArt(s);if(s.showModal)s.showModal();else s.setAttribute('open','');sheetOpened(from||document.activeElement);s.scrollTop=0;
 }
 function initCore(){
   /* original inline SVG logo, unmodified */
@@ -156,7 +156,7 @@ function initCore(){
   /* addresses with a section (#contact, the former #all-projects) still open there */
   const hash=()=>{const h=location.hash.slice(1),id={'all-projects':'projects',technology:'technology'}[h]||h;if(/^[\w-]+$/.test(id)&&(id==='technology'||document.getElementById(id))&&id!=='app')setTimeout(()=>go(id),60)};
   addEventListener('hashchange',hash);addEventListener('load',hash,{once:true});
-  drawFandom(document);initEngine();setLang(lang);
+  drawArt(document);initEngine();setLang(lang);
 }
 
 /* ---------- billboard demo: perspective placement + pixel check, all in the browser ---------- */
